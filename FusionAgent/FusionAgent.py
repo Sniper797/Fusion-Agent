@@ -278,7 +278,7 @@ def save_viewport(path, width=1600, height=1000, fit=False):
 # Measured 11 Nov 2026 (Fusion 2706.1.17): a saveAs left the file at "v0" with a local path for id
 # until the job ended; save_document() had version 2 in the cloud 12 s later, inside the job.
 # Fusion's drawing PDF export is worse: called straight from a job it never finishes and gives up
-# after exactly 600 s with "3 : export timed out" (ARIES three times; a one-sheet box drawing too,
+# after exactly 600 s with "3 : export timed out" (a 24-sheet drawing three times; a one-sheet box drawing too,
 # even after 10 s of let_fusion_work). The same call inside a command's execute event took 0.19 s.
 # run_in_command() starts such a command from the job and waits for it.
 
@@ -749,7 +749,7 @@ def _geometry(d):
     """Per body: volume (mm3), area (mm2) and centre of mass (mm) from one low-accuracy physical
     properties call, plus face and edge counts; per occurrence: its placement. The centre moves when
     a hole slides or a body moves, even when volume and topology stay the same. Low accuracy repeats
-    exactly, so any difference is a real change. Measured: 0.2 s for 633 bodies (ARIES)."""
+    exactly, so any difference is a real change. Measured: 0.2 s for 633 bodies."""
     A = adsk.fusion.CalculationAccuracy.LowCalculationAccuracy
     bodies = {}
     for comp in d.allComponents:

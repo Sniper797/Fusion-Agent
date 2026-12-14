@@ -208,7 +208,7 @@ class Receipt(unittest.TestCase):
         return buf.getvalue()
 
     def test_none_seen_says_what_was_compared(self):
-        self.assertIn("centre of mass", self.printed({}, {"compared": ["ARIES"], "skipped": {}, "not_measured": []}))
+        self.assertIn("centre of mass", self.printed({}, {"compared": ["Gearbox"], "skipped": {}, "not_measured": []}))
         self.assertNotIn("centre of mass", self.printed({}, None))
         self.assertNotIn("centre of mass", self.printed({}, {"compared": [], "skipped": {"Big": 2400}}))
 
